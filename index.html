@@ -238,19 +238,21 @@ form button[disabled]{opacity:.6}
 .xtoy .eyebrow{justify-content:center;margin-bottom:6px}
 .xtoy .eyebrow:before{display:none}
 footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 36px;color:#7d8ca5;font-size:14px}
-.fcols{display:grid;gap:28px}
-@media(min-width:760px){.fcols{grid-template-columns:repeat(3,1fr)}}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.fcols>div:last-child{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+.fcols>div:last-child ul{display:flex;flex-wrap:wrap;gap:0 22px}
+@media(min-width:760px){.fcols{grid-template-columns:repeat(3,1fr);gap:28px}.fcols>div:last-child{grid-column:auto;border-top:0;padding-top:0}.fcols>div:last-child ul{display:grid;gap:2px}}
 footer img{height:26px;width:auto;display:block;margin-bottom:12px}
-footer h4{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#cbd8ee}
+footer h4{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#cbd8ee}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-footer a{color:#9fb0c8;text-decoration:none;display:inline-block;padding:6px 0}
+footer a{color:#9fb0c8;text-decoration:none;display:inline-block;padding:4px 0;font-size:13.5px}
 footer a:hover{color:#fff}
-.fcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03);padding:18px 20px;margin-bottom:34px;color:#cbd8ee}
-.fcta p{margin:0;font-size:15px;max-width:40rem}
+.fcta{display:flex;flex-direction:column;text-align:center;gap:16px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03);padding:18px 20px;margin-bottom:34px;color:#cbd8ee}
+.fcta p{margin:0;font-size:15px;max-width:40rem;margin-inline:auto}
 .fcta a.btn{color:#fff;padding:0 22px;min-height:46px;font-size:15px}
 .fcta a.btn.ghost{color:var(--text)}
-.fcta .row{display:flex;gap:10px;flex-wrap:wrap}
-.copy-line{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+.fcta .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.copy-line{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
 
 /* polish: accessibility, touch, motion */
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:var(--ink);font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none;transition:top .15s}
