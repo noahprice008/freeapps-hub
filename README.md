@@ -27,7 +27,7 @@ freeapps.elevex.digital {
 `/#tester`, `/#idea`, `/#message` open the matching tab of the "Join in" section. The paths `/tester`, `/idea` and `/message` work too (nginx falls back to index.html; the page rewrites them to the hash form).
 
 ## Cross-links
-Header ("elevex.digital" pill + "Get Started"), hero, business band and footer all link to elevex.digital with `utm_source=elevexapps&utm_medium=hub&utm_campaign=<placement>`. Every "Build my app" button (custom app for a business) goes to the ELEVEX intake (`https://elevex.digital/#consultation`).
+Header ("elevex.digital" pill + "Build my app"), hero, business band and footer all link to elevex.digital with `utm_source=elevexapps&utm_medium=hub&utm_campaign=<placement>`. Every "Build my app" button (custom app for a business) goes to the ELEVEX intake (`https://elevex.digital/#consultation`).
 
 ## Screenshots
 Phone screens are `screens/<app>-<n>.webp` (476x952). To refresh an app (e.g. `tsw-*`, `magen-*`), replace the files with the same names; add or remove `<img>` tags in that app's card if the count changes.
