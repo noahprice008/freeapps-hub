@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ELEVEX Apps · Try our apps, become a tester, share your app idea</title>
-<meta name="description" content="Apps in development by ELEVEX. Try them in your browser, join the Google Play tester list, or tell us the app you wish existed.">
+<title>ELEVEX Apps | Try free apps, become a tester, share your app idea</title>
+<meta name="description" content="Try ELEVEX apps free in your browser, become a tester, or tell us the app you wish existed. ELEVEX: Digital Solutions &amp; Systems Development.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:image" content="https://apps.elevex.digital/img/og-apps.jpg">
 <meta property="og:title" content="ELEVEX Apps">
-<meta property="og:description" content="Some of the apps we're building. Try them and let us know what you think.">
+<meta property="og:description" content="Try our apps free in your browser and tell us what you think. ELEVEX: Digital Solutions &amp; Systems Development.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apps.elevex.digital">
 <link rel="canonical" href="https://apps.elevex.digital/">
@@ -59,6 +59,15 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;margin:0}
 .site nav .nav-cta:hover{background:#1d4fd8}
 @media(max-width:900px){.site nav a.hide-m{display:none}}
 @media(max-width:520px){.brand .sub{display:none}.site img{height:21px}.site .wrap{gap:6px}.site nav{gap:2px}.site nav a{padding:0 10px;font-size:12.5px}.site nav .nav-main svg{display:none}.site nav .nav-cta{padding:0 13px;margin-left:2px}}
+
+/* brand lockup: wordmark + slogan */
+.lockup{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px}
+.slogan{display:block;font-size:9px;font-weight:700;letter-spacing:.215em;margin-right:-.215em;text-transform:uppercase;line-height:1.25;white-space:nowrap;color:var(--electric);opacity:.88}
+.brand .sub{align-self:center;padding-top:1px}
+footer .lockup{margin-bottom:12px}
+footer .lockup img{margin-bottom:0}
+.biz-cap{margin:-4px 0 14px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+@media(max-width:520px){.slogan{font-size:7.6px;letter-spacing:.185em;margin-right:-.185em;gap:0}.lockup{gap:4px}}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font:inherit;font-weight:800;font-size:16px;text-decoration:none;border-radius:999px;border:1px solid transparent;background:var(--blue);color:#fff;box-shadow:0 14px 30px -14px rgba(37,99,235,.9);cursor:pointer;transition:background .15s,transform .15s}
 .btn:hover{background:#1d4fd8}
@@ -272,12 +281,12 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
 <a class="skip" href="#apps">Skip to the apps</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="ELEVEX Apps, back to top"><img src="img/elevex-wordmark.svg" alt="ELEVEX" width="148" height="26"><span class="sub">Apps</span></a>
+    <a class="brand" href="#top" aria-label="ELEVEX Apps, back to top"><span class="lockup"><img src="img/elevex-wordmark.svg" alt="ELEVEX" width="148" height="26"><span class="slogan">Digital Solutions &amp;<br>Systems Development</span></span><span class="sub">Apps</span></a>
     <nav aria-label="Main">
       <a class="hide-m" href="#apps">Apps</a>
       <a class="hide-m" href="#join">Tester &amp; ideas</a>
       <a class="nav-main" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=header">elevex.digital <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="nav-cta" title="Get a custom app built for your business (opens the ELEVEX site)" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=header_cta#consultation">Build my app</a>
+      <a class="nav-cta" title="Get a custom app built for your business (opens the ELEVEX site)" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=header_cta#consultation">Build your app</a>
     </nav>
   </div>
 </header>
@@ -292,7 +301,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
       <p class="fine">Free to try. Nothing to install.</p>
       <p class="strip-label">Tap an app to jump to it</p>
       <ul class="app-strip"><li><a href="#app-tsw" aria-label="Travel Safety Watch"><img src="img/apps/travel-safety-watch.webp" alt="" width="48" height="48"></a></li><li><a href="#app-scenzy" aria-label="Scenzy"><img src="img/apps/scenzy.webp" alt="" width="48" height="48"></a></li><li><a href="#app-mywall" aria-label="MyWall"><img src="img/apps/mywall.webp" alt="" width="48" height="48"></a></li><li><a href="#app-daywall" aria-label="Daywall"><img src="img/apps/daywall.webp" alt="" width="48" height="48"></a></li><li><a href="#app-travelplay" aria-label="TravelPlay"><img src="img/apps/travelplay.webp" alt="" width="48" height="48"></a></li><li><a href="#app-magen-alert" aria-label="Magen Alert"><img src="img/apps/magen-alert.webp" alt="" width="48" height="48"></a></li><li><a href="#app-ikigai" aria-label="My Ikigai Map"><img src="img/apps/ikigai.webp" alt="" width="48" height="48"></a></li></ul>
-      <p class="fine" style="margin-top:22px">ELEVEX builds apps and runs social media for businesses. <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=hero">Visit elevex.digital →</a></p>
+      <p class="fine" style="margin-top:22px">ELEVEX: apps, websites and social media, designed, built and run for your business. <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=hero">Visit elevex.digital →</a></p>
     </div>
     <div id="phone-scene" aria-hidden="true"></div>
   </div>
@@ -401,15 +410,16 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
     <div>
       <p class="eyebrow">Custom apps for businesses</p>
       <h2 id="biz-title">Do you need an app for your business?</h2>
-      <p class="lead2">The apps above are free to try. A custom app is different: it's designed and built just for your business. We can run your social media too. Answer a few simple questions, get a clear price, and see a free preview before you pay anything.</p>
-      <div class="cta-row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=business_band#consultation">Build my app</a><a class="btn ghost" href="https://elevex.digital/how-it-works?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=business_band">See how it works</a></div>
+      <p class="lead2">The apps above are free to try. A custom app is different: it's designed and built just for your business. We build websites and run your social media too. Answer a few simple questions, get a clear price, and see a free preview before you pay anything.</p>
+      <div class="cta-row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=business_band#consultation">Build your app</a><a class="btn ghost" href="https://elevex.digital/how-it-works?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=business_band">See how it works</a></div>
       <a class="alt-link" href="#idea" data-biz="1">Just have an idea? Tell us in a few words →</a>
     </div>
     <div class="biz-card rv">
       <h3>WHAT YOU GET WITH ELEVEX</h3>
+      <p class="biz-cap">Custom apps, websites and social media. Designed, built and run for you.</p>
       <ul>
         <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A custom app, built for you.</b> From a simple idea to something your customers can use.</span></li>
-        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Social media, done for you.</b> We make and post the videos so you don't have to.</span></li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Social media, run for you.</b> We make and post the videos so you don't have to.</span></li>
         <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A clear price up front.</b> Takes about two minutes. No jargon.</span></li>
         <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A free preview first.</b> Nothing is paid until you've seen it.</span></li>
       </ul>
@@ -454,10 +464,10 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
         <div><label for="i-name">First name <span class="opt">(optional)</span></label>
         <input id="i-name" name="name" type="text" autocomplete="given-name"></div>
         <label class="one-check"><input type="checkbox" name="business" id="i-biz"> This idea is for my business</label>
-        <p class="biz-note" id="biz-note" hidden>Great. If you'd like us to build it for your business, <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=idea_form#consultation">Build my app here</a> and you'll get a clear price in about two minutes.</p>
+        <p class="biz-note" id="biz-note" hidden>Great. If you'd like us to build it for your business, <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=idea_form#consultation">Build your app here</a> and you'll get a clear price in about two minutes.</p>
         <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="msg" role="status" aria-live="polite"></p>
-        <button type="submit">Send my idea</button>
+        <button type="submit">Send your idea</button>
       </form>
 
       <form id="message" role="tabpanel" aria-labelledby="tab-message" data-type="message" hidden novalidate>
@@ -486,11 +496,11 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
 <footer>
   <div class="wrap">
     <div class="fcta">
-      <p><b style="color:#fff">ELEVEX Apps is part of ELEVEX.</b> We build custom apps and run social media for businesses. Want an app for yours?</p>
-      <div class="row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta#consultation">Build my app</a><a class="btn ghost" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta">Visit elevex.digital</a></div>
+      <p><b style="color:#fff">ELEVEX Apps is part of ELEVEX.</b> We design, build and run apps, websites and social media for businesses. Want an app for yours?</p>
+      <div class="row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta#consultation">Build your app</a><a class="btn ghost" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta">Visit elevex.digital</a></div>
     </div>
     <div class="fcols">
-      <div><img src="img/elevex-wordmark.svg" alt="ELEVEX" width="148" height="26"><p style="margin:0;max-width:22rem">Apps and social media, done for you. These are some of the apps we build and run ourselves.</p></div>
+      <div><span class="lockup"><img src="img/elevex-wordmark.svg" alt="ELEVEX" width="148" height="26"><span class="slogan">Digital Solutions &amp;<br>Systems Development</span></span><p style="margin:0;max-width:22rem">These are some of the apps we build and run ourselves.</p></div>
       <div><h4>ELEVEX</h4><ul><li><a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">elevex.digital</a></li><li><a href="https://elevex.digital/work?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Our work</a></li><li><a href="https://elevex.digital/how-it-works?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">How it works</a></li><li><a href="https://elevex.digital/pricing?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Pricing</a></li></ul></div>
       <div><h4>Apps</h4><ul><li><a href="#apps">All our apps</a></li><li><a href="#featured">Travel Safety Watch</a></li><li><a href="#tester">Become a tester</a></li><li><a href="#idea">Share an app idea</a></li><li><a href="#message">Send a message</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:info@elevex.digital">info@elevex.digital</a></li><li><a href="mailto:support@elevex.digital">support@elevex.digital</a></li><li><a href="mailto:sales@elevex.digital">sales@elevex.digital</a></li></ul></div>
@@ -502,7 +512,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
 (function(){
   var BASE = "https://n8n.elevex.digital/webhook/";
   var ENDPOINTS = {tester: BASE + "elevexapps-testers", idea: BASE + "elevexapps-feedback", message: BASE + "elevexapps-feedback"};
-  var LABEL = {tester: "Join the tester list", idea: "Send my idea", message: "Send message"};
+  var LABEL = {tester: "Join the tester list", idea: "Send your idea", message: "Send message"};
   var THANKS = {
     tester: "Thank you. You're on the list. We'll email you with next steps.",
     idea: "Thank you. We love hearing ideas. We'll read it and get back to you.",
