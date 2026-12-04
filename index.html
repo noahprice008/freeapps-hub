@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ELEVEX Apps · Try our apps, become a tester, share your app idea</title>
-<meta name="description" content="Seven apps built by ELEVEX. Try them in your browser, join the Google Play tester list, or tell us the app you wish existed.">
+<meta name="description" content="Apps in development by ELEVEX. Try them in your browser, join the Google Play tester list, or tell us the app you wish existed.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://n8n.elevex.digital">
 <meta name="theme-color" content="#0a1230">
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:image" content="https://apps.elevex.digital/img/og-apps.jpg">
@@ -19,6 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apps.elevex.digital">
 <link rel="canonical" href="https://apps.elevex.digital/">
+<script>document.documentElement.className+=" js";</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MQXKF515ZZ"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -71,10 +73,13 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;margin:0}
 .hero .lead{margin:16px 0 0;font-size:clamp(17px,2.4vw,20px);color:#b9c7dd;max-width:34rem}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .cta-row .btn{flex:1 1 180px;max-width:260px}
+.cta-row.compact{gap:10px;margin-top:22px}
+.cta-row.compact .btn{flex:0 0 auto;max-width:none;min-height:46px;padding:0 20px;font-size:15px}
+@media(max-width:520px){.cta-row.compact{gap:8px}.cta-row.compact .btn{padding:0 15px;font-size:14px}}
 .hero .fine{margin:14px 0 0;font-size:14px;color:var(--muted)}
 .hero .fine a{color:#cfe9ff;font-weight:700}
 .strip-label{margin:26px 0 10px;font-size:13px;font-weight:700;color:var(--muted)}
-.app-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:0;padding:0;list-style:none;max-width:440px}
+.app-strip{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:3px;margin:0;padding:0;list-style:none;max-width:440px}
 .app-strip a{display:block;border-radius:22%;transition:transform .15s}
 .app-strip a:hover{transform:translateY(-3px)}
 .app-strip a:focus-visible{outline:2px solid var(--electric);outline-offset:3px}
@@ -216,10 +221,11 @@ form button[disabled]{opacity:.6}
 .fine2 a{color:#cbd8ee}
 .opt{font-weight:600;color:#7d8ca5}
 /* x toy + footer */
-.xtoy{display:none;text-align:center;padding:48px 0 8px;background:var(--bg)}
-@media(min-width:1024px){.xtoy{display:block}}
-#x-scene{height:clamp(220px,60vw,320px);max-width:420px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
-.xtoy p{margin:0;color:var(--muted);font-size:13px}
+.xtoy{text-align:center;padding:56px 0 20px;background:radial-gradient(420px 260px at 50% 55%,rgba(56,189,248,.14),transparent 70%),var(--bg);border-top:1px solid var(--line);min-height:380px}
+#x-scene{height:clamp(220px,62vw,320px);max-width:420px;margin:6px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.xtoy p{margin:0;color:var(--muted);font-size:14px}
+.xtoy .eyebrow{justify-content:center;margin-bottom:6px}
+.xtoy .eyebrow:before{display:none}
 footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 36px;color:#7d8ca5;font-size:14px}
 .fcols{display:grid;gap:28px}
 @media(min-width:760px){.fcols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
@@ -234,9 +240,36 @@ footer a:hover{color:#fff}
 .fcta a.btn.ghost{color:var(--text)}
 .fcta .row{display:flex;gap:10px;flex-wrap:wrap}
 .copy-line{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+
+/* polish: accessibility, touch, motion */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:var(--ink);font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none;transition:top .15s}
+.skip:focus{top:10px}
+:focus-visible{outline:2px solid var(--electric);outline-offset:3px}
+.light :focus-visible{outline-color:var(--blue)}
+.btn,.app .try,form button[type=submit],.tabs button,.app-strip a,.nav-cta,.nav-main{transition:background .15s,transform .15s,box-shadow .15s,border-color .15s}
+.btn:active,.app .try:active,form button[type=submit]:active,.tabs button:active,.nav-cta:active{transform:scale(.97)}
+@media(hover:hover){
+  .btn:hover,.nav-cta:hover{transform:translateY(-1px)}
+  .app:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(10,18,48,.45);border-color:#cdd9ee}
+}
+.app{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.kind,.badge{font-size:12px}
+.app .dots{min-height:44px;margin-top:-6px}
+.app .dots button{height:44px}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-shadow:0 0 0 3px rgba(252,165,165,.18)}
+/* reveal on scroll (translate is separate from transform so hover lifts still work) */
+.js .rv{opacity:0;translate:0 16px;transition:opacity .5s ease,translate .5s ease}
+.js .rv.in{opacity:1;translate:none}
+@media(prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;translate:none;transition:none}
+  .app,.btn,.nav-cta{transition:none}
+  .app:hover,.btn:hover{transform:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#apps">Skip to the apps</a>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="ELEVEX Apps, back to top"><img src="img/elevex-wordmark.svg" alt="ELEVEX" width="148" height="26"><span class="sub">Apps</span></a>
@@ -244,7 +277,7 @@ footer a:hover{color:#fff}
       <a class="hide-m" href="#apps">Apps</a>
       <a class="hide-m" href="#join">Tester &amp; ideas</a>
       <a class="nav-main" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=header">elevex.digital <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="nav-cta" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=header_cta#consultation">Get Started</a>
+      <a class="nav-cta" title="Get a custom app built for your business (opens the ELEVEX site)" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=header_cta#consultation">Build my app</a>
     </nav>
   </div>
 </header>
@@ -254,9 +287,9 @@ footer a:hover{color:#fff}
     <div>
       <p class="eyebrow">Welcome to ELEVEX Apps</p>
       <h1>Come and try our apps.</h1>
-      <p class="lead">Seven apps, built by us. Open any of them in your browser, tell us what you think, or tell us about the app you wish existed.</p>
-      <div class="cta-row"><a class="btn" href="#apps">See all 7 apps</a><a class="btn ghost" href="#tester">Become a tester</a></div>
-      <p class="fine">Free to try. Nothing to install. Got an idea? <a href="#idea">Share an app idea</a></p>
+      <p class="lead">Here are the apps we're building. Open any of them in your browser, tell us what you think, or tell us about the app you wish existed.</p>
+      <div class="cta-row compact"><a class="btn" href="#tester">Become a tester</a><a class="btn ghost" href="#idea">Share your app idea</a><a class="btn ghost" href="#apps">See all our apps</a></div>
+      <p class="fine">Free to try. Nothing to install.</p>
       <p class="strip-label">Tap an app to jump to it</p>
       <ul class="app-strip"><li><a href="#app-tsw" aria-label="Travel Safety Watch"><img src="img/apps/travel-safety-watch.webp" alt="" width="48" height="48"></a></li><li><a href="#app-scenzy" aria-label="Scenzy"><img src="img/apps/scenzy.webp" alt="" width="48" height="48"></a></li><li><a href="#app-mywall" aria-label="MyWall"><img src="img/apps/mywall.webp" alt="" width="48" height="48"></a></li><li><a href="#app-daywall" aria-label="Daywall"><img src="img/apps/daywall.webp" alt="" width="48" height="48"></a></li><li><a href="#app-travelplay" aria-label="TravelPlay"><img src="img/apps/travelplay.webp" alt="" width="48" height="48"></a></li><li><a href="#app-magen-alert" aria-label="Magen Alert"><img src="img/apps/magen-alert.webp" alt="" width="48" height="48"></a></li><li><a href="#app-ikigai" aria-label="My Ikigai Map"><img src="img/apps/ikigai.webp" alt="" width="48" height="48"></a></li></ul>
       <p class="fine" style="margin-top:22px">ELEVEX builds apps and runs social media for businesses. <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=hero">Visit elevex.digital →</a></p>
@@ -269,71 +302,71 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="apps-head">
       <div>
-        <p class="eyebrow">All our apps</p>
-        <h2 class="sec-title" id="apps-title" style="max-width:none">Seven apps. Open one and have a play.</h2>
+        <p class="eyebrow">Apps in development</p>
+        <h2 class="sec-title" id="apps-title" style="max-width:none">All our apps</h2>
       </div>
-      <span class="count-pill">7 apps · all free to try</span>
+      <span class="count-pill">In development · free to try</span>
     </div>
-    <p class="sec-sub">Each one runs in your browser. Add it to your home screen to keep it like a regular app.</p>
+    <p class="sec-sub">Open one and have a play. Each one runs in your browser, and you can add it to your home screen to keep it like a regular app.</p>
     <div class="grid">
-<article class="app" id="app-tsw" style="--accent:#2dd4bf">
+<article class="app rv" id="app-tsw" style="--accent:#2dd4bf">
   <span class="badge">Featured</span>
-  <div class="stage"><div data-show data-axis="y" data-every="4200" data-delay="900" aria-roledescription="carousel" aria-label="Travel Safety Watch screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/tsw-1.webp" alt="Travel Safety Watch home screen" width="476" height="952" loading="eager" draggable="false"><img src="screens/tsw-2.webp" alt="Destinations to watch, region by region" width="476" height="952" loading="lazy" draggable="false"><img src="screens/tsw-3.webp" alt="Live alerts on the map" width="476" height="952" loading="lazy" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
+  <div class="stage"><div data-show data-axis="y" data-every="4200" data-delay="900" aria-roledescription="carousel" aria-label="Travel Safety Watch screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/tsw-1.webp" alt="Travel Safety Watch home screen" width="476" height="952" loading="eager" decoding="async" draggable="false"><img src="screens/tsw-2.webp" alt="Destinations to watch, region by region" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/tsw-3.webp" alt="Live alerts on the map" width="476" height="952" loading="lazy" decoding="async" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
   <div class="body">
     <div class="app-top"><img src="img/apps/travel-safety-watch.webp" alt="" width="48" height="48"><div><h3>Travel Safety Watch</h3><p class="kind">Travel · Safety alerts</p></div></div>
     <p class="desc">Weather, official advice and local news for destinations worldwide, in calm, clear alerts for each trip.</p>
     <a class="try" href="https://travelsafetywatch.com/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=apps">Try Travel Safety Watch</a><p class="note">Not a government service. Check official sources.</p>
   </div>
 </article>
-<article class="app" id="app-scenzy" style="--accent:#c6ff3d">
-  <div class="stage"><div data-show data-axis="x" data-every="3600" data-delay="1500" aria-roledescription="carousel" aria-label="Scenzy screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/scenzy-1.webp" alt="Scenzy live map with scenes and people open to meet" width="476" height="952" loading="lazy" draggable="false"><img src="screens/scenzy-2.webp" alt="A scene card with Still on and Gone buttons" width="476" height="952" loading="lazy" draggable="false"><img src="screens/scenzy-3.webp" alt="An open-to-meet card with signals to send" width="476" height="952" loading="lazy" draggable="false"><img src="screens/scenzy-4.webp" alt="Add a scene in a few taps" width="476" height="952" loading="lazy" draggable="false"><img src="screens/scenzy-5.webp" alt="Who is near you, newest scenes first" width="476" height="952" loading="lazy" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
+<article class="app rv" id="app-scenzy" style="--accent:#c6ff3d">
+  <div class="stage"><div data-show data-axis="x" data-every="3600" data-delay="1500" aria-roledescription="carousel" aria-label="Scenzy screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/scenzy-1.webp" alt="Scenzy live map with scenes and people open to meet" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/scenzy-2.webp" alt="A scene card with Still on and Gone buttons" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/scenzy-3.webp" alt="An open-to-meet card with signals to send" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/scenzy-4.webp" alt="Add a scene in a few taps" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/scenzy-5.webp" alt="Who is near you, newest scenes first" width="476" height="952" loading="lazy" decoding="async" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
   <div class="body">
     <div class="app-top"><img src="img/apps/scenzy.webp" alt="" width="48" height="48"><div><h3>Scenzy</h3><p class="kind">Social · Local scenes</p></div></div>
     <p class="desc">See where it's happening. Spot a scene, share it, and see what others nearby are seeing. Built for singles and travellers.</p>
     <a class="try" href="https://getscenzy.com/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=apps">Try Scenzy</a><p class="note">18+ · Early version</p>
   </div>
 </article>
-<article class="app" id="app-mywall" style="--accent:#a78bfa">
-  <div class="stage"><div data-show data-axis="y" data-every="4700" data-delay="2900" aria-roledescription="carousel" aria-label="MyWall screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/mywall-1.webp" alt="MyWall feed in dark mode with a photo post" width="476" height="952" loading="lazy" draggable="false"><img src="screens/mywall-2.webp" alt="A weekend to-do list on the wall" width="476" height="952" loading="lazy" draggable="false"><img src="screens/mywall-3.webp" alt="A night-out photo post on the wall" width="476" height="952" loading="lazy" draggable="false"><img src="screens/mywall-4.webp" alt="MyWall in light mode" width="476" height="952" loading="lazy" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
+<article class="app rv" id="app-mywall" style="--accent:#a78bfa">
+  <div class="stage"><div data-show data-axis="y" data-every="4700" data-delay="2900" aria-roledescription="carousel" aria-label="MyWall screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/mywall-1.webp" alt="MyWall feed in dark mode with a photo post" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/mywall-2.webp" alt="A weekend to-do list on the wall" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/mywall-3.webp" alt="A night-out photo post on the wall" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/mywall-4.webp" alt="MyWall in light mode" width="476" height="952" loading="lazy" decoding="async" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
   <div class="body">
     <div class="app-top"><img src="img/apps/mywall.webp" alt="" width="48" height="48"><div><h3>MyWall</h3><p class="kind">Social · Private wall</p></div></div>
     <p class="desc">Your private social wall. Share moments, plans and daily wins on a feed that is yours alone. Everything stays on your device.</p>
     <a class="try" href="https://mywall.elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=apps">Try MyWall</a>
   </div>
 </article>
-<article class="app" id="app-daywall" style="--accent:#7ff0e0">
-  <div class="stage"><div data-show data-axis="mix" data-every="4100" data-delay="4200" aria-roledescription="carousel" aria-label="Daywall screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/daywall-3.webp" alt="Daywall work and earnings" width="476" height="952" loading="lazy" draggable="false"><img src="screens/daywall-2.webp" alt="Daywall private wall" width="476" height="952" loading="lazy" draggable="false"><img src="screens/daywall-1.webp" alt="A moment shared from Daywall" width="476" height="952" loading="lazy" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
+<article class="app rv" id="app-daywall" style="--accent:#7ff0e0">
+  <div class="stage"><div data-show data-axis="mix" data-every="4100" data-delay="4200" aria-roledescription="carousel" aria-label="Daywall screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/daywall-3.webp" alt="Daywall work and earnings" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/daywall-2.webp" alt="Daywall private wall" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/daywall-1.webp" alt="A moment shared from Daywall" width="476" height="952" loading="lazy" decoding="async" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
   <div class="body">
     <div class="app-top"><img src="img/apps/daywall.webp" alt="" width="48" height="48"><div><h3>Daywall</h3><p class="kind">Productivity · Work and money</p></div></div>
     <p class="desc">Log shifts, see weekly pay and cash flow, and keep your calendar in one place. Your data stays on your device.</p>
     <a class="try" href="https://daywall.elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=apps">Try Daywall</a>
   </div>
 </article>
-<article class="app" id="app-travelplay" style="--accent:#f5c542">
-  <div class="stage"><div data-show data-axis="x" data-every="5200" data-delay="2100" aria-roledescription="carousel" aria-label="TravelPlay screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/travelplay-1.webp" alt="TravelPlay daily grid" width="476" height="952" loading="lazy" draggable="false"><img src="screens/travelplay-2.webp" alt="TravelPlay tile game" width="476" height="952" loading="lazy" draggable="false"><img src="screens/travelplay-3.webp" alt="TravelPlay word puzzle" width="476" height="952" loading="lazy" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
+<article class="app rv" id="app-travelplay" style="--accent:#f5c542">
+  <div class="stage"><div data-show data-axis="x" data-every="5200" data-delay="2100" aria-roledescription="carousel" aria-label="TravelPlay screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/travelplay-1.webp" alt="TravelPlay daily grid" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/travelplay-2.webp" alt="TravelPlay tile game" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/travelplay-3.webp" alt="TravelPlay word puzzle" width="476" height="952" loading="lazy" decoding="async" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
   <div class="body">
     <div class="app-top"><img src="img/apps/travelplay.webp" alt="" width="48" height="48"><div><h3>TravelPlay</h3><p class="kind">Games · For travellers</p></div></div>
     <p class="desc">Original puzzle and word games for flights, trains and layovers. Works offline once installed.</p>
     <a class="try" href="https://travelplay.fun/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=apps">Try TravelPlay</a><p class="note">18+</p>
   </div>
 </article>
-<article class="app" id="app-magen-alert" style="--accent:#ef4444">
-  <div class="stage"><div data-show data-axis="mix" data-every="3900" data-delay="1800" aria-roledescription="carousel" aria-label="Magen Alert screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/magen-1.webp" alt="Magen Alert home screen with the current level" width="476" height="952" loading="lazy" draggable="false"><img src="screens/magen-2.webp" alt="Live alerts as they are published" width="476" height="952" loading="lazy" draggable="false"><img src="screens/magen-3.webp" alt="Alerts for the places you follow" width="476" height="952" loading="lazy" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
+<article class="app rv" id="app-magen-alert" style="--accent:#ef4444">
+  <div class="stage"><div data-show data-axis="mix" data-every="3900" data-delay="1800" aria-roledescription="carousel" aria-label="Magen Alert screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/magen-1.webp" alt="Magen Alert home screen with the current level" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/magen-2.webp" alt="Live alerts as they are published" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/magen-3.webp" alt="Alerts for the places you follow" width="476" height="952" loading="lazy" decoding="async" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
   <div class="body">
     <div class="app-top"><img src="img/apps/magen-alert.webp" alt="" width="48" height="48"><div><h3>Magen Alert</h3><p class="kind">Safety · Live alerts</p></div></div>
     <p class="desc">Real-time safety alerts for Jewish communities worldwide. Official sources and local news, checked and published around the clock.</p>
     <a class="try" href="https://magenalert.com/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=apps">Try Magen Alert</a><p class="note">Not a government service. Check official sources.</p>
   </div>
 </article>
-<article class="app" id="app-ikigai" style="--accent:#f0a58f">
-  <div class="stage"><div data-show data-axis="fade" data-every="4400" data-delay="3500" aria-roledescription="carousel" aria-label="My Ikigai Map screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/ikigai-1.webp" alt="My Ikigai Map start screen" width="476" height="952" loading="lazy" draggable="false"><img src="screens/ikigai-2.webp" alt="Ikigai circles to fill in" width="476" height="952" loading="lazy" draggable="false"><img src="screens/ikigai-3.webp" alt="Ikigai result" width="476" height="952" loading="lazy" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
+<article class="app rv" id="app-ikigai" style="--accent:#f0a58f">
+  <div class="stage"><div data-show data-axis="fade" data-every="4400" data-delay="3500" aria-roledescription="carousel" aria-label="My Ikigai Map screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/ikigai-1.webp" alt="My Ikigai Map start screen" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/ikigai-2.webp" alt="Ikigai circles to fill in" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/ikigai-3.webp" alt="Ikigai result" width="476" height="952" loading="lazy" decoding="async" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
   <div class="body">
     <div class="app-top"><img src="img/apps/ikigai.webp" alt="" width="48" height="48"><div><h3>My Ikigai Map</h3><p class="kind">Tools · Self-discovery</p></div></div>
     <p class="desc">A guided, interactive map of passion, skill, need and pay. Answer four questions and get a result you can share.</p>
     <a class="try" href="https://ikigai.elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=apps">Try My Ikigai Map</a>
   </div>
 </article>
-<article class="app idea">
+<article class="app idea rv">
   <span class="plus" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
   <h3>Your app idea</h3>
   <p>Is there an app you wish existed? Tell us in a few words.</p>
@@ -360,19 +393,19 @@ footer a:hover{color:#fff}
       <div class="cta-row"><a class="btn teal try" href="https://travelsafetywatch.com/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=featured">Try Travel Safety Watch</a></div>
       <p class="note">Independent. Not a government service. Check official sources. Coming soon to Google Play and the App Store.</p>
     </div>
-    <div class="glow" style="color:#eef3fb"><div data-show data-axis="y" data-every="4200" data-delay="2600" aria-roledescription="carousel" aria-label="Travel Safety Watch screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/tsw-1.webp" alt="Travel Safety Watch home screen" width="476" height="952" loading="eager" draggable="false"><img src="screens/tsw-2.webp" alt="Destinations to watch, region by region" width="476" height="952" loading="lazy" draggable="false"><img src="screens/tsw-3.webp" alt="Live alerts on the map" width="476" height="952" loading="lazy" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
+    <div class="glow" style="color:#eef3fb"><div data-show data-axis="y" data-every="4200" data-delay="2600" aria-roledescription="carousel" aria-label="Travel Safety Watch screens"><div class="phone"><div class="bezel"><div class="screen"><div class="track"><img src="screens/tsw-1.webp" alt="Travel Safety Watch home screen" width="476" height="952" loading="eager" decoding="async" draggable="false"><img src="screens/tsw-2.webp" alt="Destinations to watch, region by region" width="476" height="952" loading="lazy" decoding="async" draggable="false"><img src="screens/tsw-3.webp" alt="Live alerts on the map" width="476" height="952" loading="lazy" decoding="async" draggable="false"></div></div></div></div><div class="dots"></div></div></div>
   </div>
 </section>
 <section class="biz" id="business" aria-labelledby="biz-title">
   <div class="wrap">
     <div>
-      <p class="eyebrow">For businesses</p>
+      <p class="eyebrow">Custom apps for businesses</p>
       <h2 id="biz-title">Do you need an app for your business?</h2>
-      <p class="lead2">These are the apps we build and run ourselves. We can build one for you, and run your social media too. Answer a few simple questions, get a clear price, and see a free preview before you pay anything.</p>
-      <div class="cta-row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=business_band#consultation">Get Started</a><a class="btn ghost" href="https://elevex.digital/how-it-works?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=business_band">See how it works</a></div>
+      <p class="lead2">The apps above are free to try. A custom app is different: it's designed and built just for your business. We can run your social media too. Answer a few simple questions, get a clear price, and see a free preview before you pay anything.</p>
+      <div class="cta-row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=business_band#consultation">Build my app</a><a class="btn ghost" href="https://elevex.digital/how-it-works?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=business_band">See how it works</a></div>
       <a class="alt-link" href="#idea" data-biz="1">Just have an idea? Tell us in a few words →</a>
     </div>
-    <div class="biz-card">
+    <div class="biz-card rv">
       <h3>WHAT YOU GET WITH ELEVEX</h3>
       <ul>
         <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A custom app, built for you.</b> From a simple idea to something your customers can use.</span></li>
@@ -392,7 +425,7 @@ footer a:hover{color:#fff}
       <p>Test our apps before they are public, tell us the app you wish existed, or just send us a message. We read everything.</p>
       <ul class="ticks"><li>No charge and no obligation</li><li>We only use your email to reply or contact you about testing</li><li>Takes less than a minute</li></ul>
     </div>
-    <div class="card">
+    <div class="card rv">
       <div class="tabs" role="tablist" aria-label="How would you like to join in?">
         <button type="button" role="tab" id="tab-tester" aria-controls="tester" aria-selected="true" data-tab="tester">Become a tester</button>
         <button type="button" role="tab" id="tab-idea" aria-controls="idea" aria-selected="false" data-tab="idea" tabindex="-1">Share an idea</button>
@@ -408,8 +441,8 @@ footer a:hover{color:#fff}
         <div><label id="apps-l">Which apps?</label>
         <div class="checks" role="group" aria-labelledby="apps-l"><label><input type="checkbox" name="apps" value="Travel Safety Watch"> Travel Safety Watch</label><label><input type="checkbox" name="apps" value="Magen Alert"> Magen Alert</label><label><input type="checkbox" name="apps" value="Scenzy"> Scenzy</label><label><input type="checkbox" name="apps" value="MyWall"> MyWall</label><label><input type="checkbox" name="apps" value="Daywall"> Daywall</label><label><input type="checkbox" name="apps" value="TravelPlay"> TravelPlay</label><label><input type="checkbox" name="apps" value="My Ikigai Map"> My Ikigai Map</label><label><input type="checkbox" name="apps" value="Any new app you release"> Any new app you release</label></div></div>
         <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Join the tester list</button>
         <p class="msg" role="status" aria-live="polite"></p>
+        <button type="submit">Join the tester list</button>
       </form>
 
       <form id="idea" role="tabpanel" aria-labelledby="tab-idea" data-type="idea" hidden novalidate>
@@ -421,10 +454,10 @@ footer a:hover{color:#fff}
         <div><label for="i-name">First name <span class="opt">(optional)</span></label>
         <input id="i-name" name="name" type="text" autocomplete="given-name"></div>
         <label class="one-check"><input type="checkbox" name="business" id="i-biz"> This idea is for my business</label>
-        <p class="biz-note" id="biz-note" hidden>Great. If you'd like us to build it for you, <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=idea_form#consultation">Get Started here</a> and you'll get a clear price in about two minutes.</p>
+        <p class="biz-note" id="biz-note" hidden>Great. If you'd like us to build it for your business, <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=idea_form#consultation">Build my app here</a> and you'll get a clear price in about two minutes.</p>
         <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Send my idea</button>
         <p class="msg" role="status" aria-live="polite"></p>
+        <button type="submit">Send my idea</button>
       </form>
 
       <form id="message" role="tabpanel" aria-labelledby="tab-message" data-type="message" hidden novalidate>
@@ -438,28 +471,28 @@ footer a:hover{color:#fff}
         <div><label for="m-name">First name <span class="opt">(optional)</span></label>
         <input id="m-name" name="name" type="text" autocomplete="given-name"></div>
         <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Send message</button>
         <p class="msg" role="status" aria-live="polite"></p>
+        <button type="submit">Send message</button>
       </form>
       <p class="fine2" style="margin-top:14px">Prefer email? <a href="mailto:info@elevex.digital?subject=ELEVEX%20Apps">info@elevex.digital</a></p>
     </div>
   </div>
 </section>
 
-<div class="xtoy"><div id="x-scene" aria-hidden="true"></div><p>Give it a spin.</p></div>
+<div class="xtoy" id="spin"><p class="eyebrow">Just for fun</p><div id="x-scene" aria-hidden="true"></div><p>Swipe or drag the X to give it a spin.</p></div>
 </main>
 
 
 <footer>
   <div class="wrap">
     <div class="fcta">
-      <p><b style="color:#fff">ELEVEX Apps is part of ELEVEX.</b> We build apps and run social media for businesses. Want one for yours?</p>
-      <div class="row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta#consultation">Get Started</a><a class="btn ghost" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta">Visit elevex.digital</a></div>
+      <p><b style="color:#fff">ELEVEX Apps is part of ELEVEX.</b> We build custom apps and run social media for businesses. Want an app for yours?</p>
+      <div class="row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta#consultation">Build my app</a><a class="btn ghost" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta">Visit elevex.digital</a></div>
     </div>
     <div class="fcols">
       <div><img src="img/elevex-wordmark.svg" alt="ELEVEX" width="148" height="26"><p style="margin:0;max-width:22rem">Apps and social media, done for you. These are some of the apps we build and run ourselves.</p></div>
       <div><h4>ELEVEX</h4><ul><li><a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">elevex.digital</a></li><li><a href="https://elevex.digital/work?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Our work</a></li><li><a href="https://elevex.digital/how-it-works?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">How it works</a></li><li><a href="https://elevex.digital/pricing?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Pricing</a></li></ul></div>
-      <div><h4>Apps</h4><ul><li><a href="#apps">All 7 apps</a></li><li><a href="#featured">Travel Safety Watch</a></li><li><a href="#tester">Become a tester</a></li><li><a href="#idea">Share an app idea</a></li><li><a href="#message">Send a message</a></li></ul></div>
+      <div><h4>Apps</h4><ul><li><a href="#apps">All our apps</a></li><li><a href="#featured">Travel Safety Watch</a></li><li><a href="#tester">Become a tester</a></li><li><a href="#idea">Share an app idea</a></li><li><a href="#message">Send a message</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:info@elevex.digital">info@elevex.digital</a></li><li><a href="mailto:support@elevex.digital">support@elevex.digital</a></li><li><a href="mailto:sales@elevex.digital">sales@elevex.digital</a></li></ul></div>
     </div>
     <p class="copy-line">© ELEVEX · <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">elevex.digital</a></p>
@@ -512,7 +545,7 @@ footer a:hover{color:#fff}
     try{ history.replaceState(null, "", "/#" + location.pathname.replace(/^\/+|\/+$/g, "")); }catch(e){}
   }
 
-  // "This is for my business" shows the Get Started pointer.
+  // "This is for my business" shows the custom-app pointer.
   var biz = document.getElementById("i-biz"), note = document.getElementById("biz-note");
   function bizState(on){ if(biz){ biz.checked = on; } if(note){ note.hidden = !on; } }
   if(biz) biz.addEventListener("change", function(){ bizState(biz.checked); });
@@ -520,22 +553,29 @@ footer a:hover{color:#fff}
 
   Object.keys(panels).forEach(function(type){
     var f = panels[type], msg = f.querySelector(".msg"), go = f.querySelector("button[type=submit]");
+    msg.id = type + "-msg";
+    f.addEventListener("input", function(e){ if(e.target.removeAttribute) e.target.removeAttribute("aria-invalid"); });
     f.addEventListener("submit", function(e){
       e.preventDefault();
       msg.className = "msg"; msg.textContent = "";
       var v = function(n){ return f.elements[n] ? f.elements[n].value.trim() : ""; };
       var email = v("email");
+      var bad = function(field, text){
+        f.querySelectorAll("[aria-invalid]").forEach(function(x){ x.removeAttribute("aria-invalid"); });
+        if(field){ field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", msg.id); field.focus(); }
+        msg.className = "msg err"; msg.textContent = text;
+      };
       if(type !== "message" || email){
-        if(!EMAIL_RE.test(email)){ msg.className = "msg err"; msg.textContent = "Please enter a valid email address."; return; }
+        if(!EMAIL_RE.test(email)){ bad(f.elements.email, "Please enter a valid email address."); return; }
       }
       var body = {type: type, email: email, name: v("name"), company: v("company"), source: "apps-hub", page: location.href};
       if(type === "tester"){
         body.apps = Array.prototype.map.call(f.querySelectorAll("input[name=apps]:checked"), function(i){ return i.value; });
       } else if(type === "idea"){
-        if(v("idea").length < 5){ msg.className = "msg err"; msg.textContent = "Please tell us your idea in a few words."; return; }
+        if(v("idea").length < 5){ bad(f.elements.idea, "Please tell us your idea in a few words."); return; }
         body.idea = v("idea"); body.business = !!(biz && biz.checked);
       } else {
-        if(v("message").length < 3){ msg.className = "msg err"; msg.textContent = "Please write your message."; return; }
+        if(v("message").length < 3){ bad(f.elements.message, "Please write your message."); return; }
         body.about = v("about"); body.message = v("message");
       }
       go.disabled = true; go.textContent = "Sending…";
@@ -653,12 +693,27 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <script>
-/* The 3D phone and X are for large screens only. Phones skip the ~700 KB bundle. */
-if(window.matchMedia("(min-width:1024px)").matches){
-  ["js/apps-entry.js?v=slides4","js/apps-x-entry.js?v=slides4"].forEach(function(src){
-    var t=document.createElement("script"); t.type="module"; t.src=src; document.body.appendChild(t);
-  });
-}
+(function(){
+  var els=document.querySelectorAll(".rv"); if(!els.length) return;
+  function all(){ els.forEach(function(e){ e.classList.add("in"); }); }
+  if(!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches){ all(); return; }
+  var n=0, io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; el.style.transitionDelay=((n++%4)*70)+"ms"; el.classList.add("in"); io.unobserve(el); } }); n=0; },{rootMargin:"0px 0px -6% 0px",threshold:.08});
+  els.forEach(function(e){ io.observe(e); });
+  window.setTimeout(all,4000);
+})();
+</script>
+<script>
+/* Heavy 3D loads only when it will be seen: the phone on large screens, the X when the visitor nears it. */
+(function(){
+  function load(src){ var t=document.createElement("script"); t.type="module"; t.src=src; document.body.appendChild(t); }
+  if(window.matchMedia("(min-width:1024px)").matches) load("js/apps-entry.js?v=slides4");
+  var box=document.getElementById("spin"), done=false;
+  function loadX(){ if(!done){ done=true; load("js/apps-x-entry.js?v=slides4"); } }
+  if(box && "IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ io.disconnect(); loadX(); } },{rootMargin:"700px 0px"});
+    io.observe(box);
+  } else loadX();
+})();
 </script>
 </body>
 </html>
