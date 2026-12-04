@@ -64,8 +64,10 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;margin:0}
 .lockup{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px}
 .slogan{display:block;font-size:9px;font-weight:700;letter-spacing:.215em;margin-right:-.215em;text-transform:uppercase;line-height:1.25;white-space:nowrap;color:var(--electric);opacity:.88}
 .brand .sub{align-self:center;padding-top:1px}
-footer .lockup{margin-bottom:12px}
-footer .lockup img{margin-bottom:0}
+.x-brand{display:flex;justify-content:center;margin-top:28px;padding-bottom:8px}
+.x-brand .lockup{align-items:center}
+.x-brand .lockup img{margin:0}
+.x-brand .slogan{text-align:center}
 .biz-cap{margin:-4px 0 14px;font-size:13.5px;line-height:1.45;color:var(--muted)}
 @media(max-width:520px){.slogan{font-size:7.6px;letter-spacing:.185em;margin-right:-.185em;gap:0}.lockup{gap:4px}}
 /* buttons */
@@ -237,7 +239,7 @@ form button[disabled]{opacity:.6}
 .xtoy .eyebrow:before{display:none}
 footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 36px;color:#7d8ca5;font-size:14px}
 .fcols{display:grid;gap:28px}
-@media(min-width:760px){.fcols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+@media(min-width:760px){.fcols{grid-template-columns:repeat(3,1fr)}}
 footer img{height:26px;width:auto;display:block;margin-bottom:12px}
 footer h4{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#cbd8ee}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -489,7 +491,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
   </div>
 </section>
 
-<div class="xtoy" id="spin"><p class="eyebrow">Just for fun</p><div id="x-scene" aria-hidden="true"></div><p>Swipe or drag the X to give it a spin.</p></div>
+<div class="xtoy" id="spin"><p class="eyebrow">Just for fun</p><div id="x-scene" aria-hidden="true"></div><p>Swipe or drag the X to give it a spin.</p><div class="x-brand"><span class="lockup"><img src="img/elevex-wordmark.svg" alt="ELEVEX" width="148" height="26"><span class="slogan">Digital Solutions &amp;<br>Systems Development</span></span></div></div>
 </main>
 
 
@@ -500,7 +502,6 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
       <div class="row"><a class="btn" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta#consultation">Build your app</a><a class="btn ghost" href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer_cta">Visit elevex.digital</a></div>
     </div>
     <div class="fcols">
-      <div><span class="lockup"><img src="img/elevex-wordmark.svg" alt="ELEVEX" width="148" height="26"><span class="slogan">Digital Solutions &amp;<br>Systems Development</span></span><p style="margin:0;max-width:22rem">These are some of the apps we build and run ourselves.</p></div>
       <div><h4>ELEVEX</h4><ul><li><a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">elevex.digital</a></li><li><a href="https://elevex.digital/work?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Our work</a></li><li><a href="https://elevex.digital/how-it-works?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">How it works</a></li><li><a href="https://elevex.digital/pricing?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Pricing</a></li></ul></div>
       <div><h4>Apps</h4><ul><li><a href="#apps">All our apps</a></li><li><a href="#featured">Travel Safety Watch</a></li><li><a href="#tester">Become a tester</a></li><li><a href="#idea">Share an app idea</a></li><li><a href="#message">Send a message</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:info@elevex.digital">info@elevex.digital</a></li><li><a href="mailto:support@elevex.digital">support@elevex.digital</a></li><li><a href="mailto:sales@elevex.digital">sales@elevex.digital</a></li></ul></div>
