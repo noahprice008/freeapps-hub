@@ -1,4 +1,4 @@
-# ELEVEX Apps hub (elevexapps.elevex.digital)
+# ELEVEX Apps hub (apps.elevex.digital)
 
 Static one-page site: `index.html` + `img/` + `screens/` + `fonts/` + `v/`. Replaces the former FreeApps hub (freeapps.elevex.digital).
 `v/` still holds the TikTok videos and covers that the n8n queues download, so the old hostname keeps serving them.
@@ -19,4 +19,15 @@ freeapps.elevex.digital {
 ```
 
 3. Reload Caddy, then check https://elevexapps.elevex.digital and https://elevexapps.elevex.digital/v/ru01_four.mp4 load.
-4. Tester form posts to the n8n webhook `https://n8n.elevex.digital/webhook/elevexapps-testers`.
+4. Forms post JSON to n8n webhooks (CORS origins must include `https://apps.elevex.digital`):
+   - Become a tester: `https://n8n.elevex.digital/webhook/elevexapps-testers`
+   - Share an idea + Send a message (`type` = `idea` | `message`): `https://n8n.elevex.digital/webhook/elevexapps-feedback`
+
+## Short links (for videos)
+`/#tester`, `/#idea`, `/#message` open the matching tab of the "Join in" section. The paths `/tester`, `/idea` and `/message` work too (nginx falls back to index.html; the page rewrites them to the hash form).
+
+## Cross-links
+Header ("elevex.digital" pill + "Get Started"), hero, business band and footer all link to elevex.digital with `utm_source=elevexapps&utm_medium=hub&utm_campaign=<placement>`. Every "Get Started" goes to the ELEVEX intake (`https://elevex.digital/#consultation`).
+
+## Screenshots
+Phone screens are `screens/<app>-<n>.webp` (476x952). To refresh an app (e.g. `tsw-*`, `magen-*`), replace the files with the same names; add or remove `<img>` tags in that app's card if the count changes.
