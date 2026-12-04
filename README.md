@@ -31,3 +31,5 @@ Header ("elevex.digital" pill + "Get Started"), hero, business band and footer a
 
 ## Screenshots
 Phone screens are `screens/<app>-<n>.webp` (476x952). To refresh an app (e.g. `tsw-*`, `magen-*`), replace the files with the same names; add or remove `<img>` tags in that app's card if the count changes.
+
+To capture fresh ones from the live apps: `npm i --no-save playwright sharp && npx playwright install chromium && node tools/capture-screens.mjs tsw magen` (adjust the click steps in `tools/capture-screens.mjs` to match each app's menu).
