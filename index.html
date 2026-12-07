@@ -234,6 +234,21 @@ form button[disabled]{opacity:.6}
 .fine2{margin:0;font-size:12.5px;color:var(--muted)}
 .fine2 a{color:#cbd8ee}
 .opt{font-weight:600;color:#7d8ca5}
+/* updates sign-up band */
+.updates{background:linear-gradient(160deg,#0d1a3f,#0a1230);border-top:1px solid var(--line);padding:26px 0}
+.updates .wrap{display:grid;gap:16px;align-items:center}
+@media(min-width:820px){.updates .wrap{grid-template-columns:1fr minmax(340px,460px);gap:40px}}
+.updates h2{margin:0;font-size:clamp(20px,3.4vw,26px);line-height:1.2}
+.updates .upd-copy p{margin:6px 0 0;color:#b9c7dd;font-size:15px;max-width:34rem}
+.updates form{gap:8px}
+.upd-row{display:flex;gap:8px}
+.upd-row input[type=email]{margin-top:0;flex:1 1 auto;min-width:0}
+.upd-row button[type=submit]{flex:none;padding:0 22px;min-height:50px;white-space:nowrap}
+.updates .msg{min-height:0}
+.updates .fine2{margin:0}
+.upd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.upd-done{margin:0;padding:12px 14px;border-radius:14px;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.35);color:#c9fbf1;font-size:15px}
+@media(max-width:520px){.upd-row{flex-direction:column}.upd-row button[type=submit]{width:100%}}
 /* x toy + footer */
 .xtoy{text-align:center;padding:56px 0 20px;background:radial-gradient(420px 260px at 50% 55%,rgba(56,189,248,.14),transparent 70%),var(--bg);border-top:1px solid var(--line);min-height:380px}
 #x-scene{height:clamp(220px,62vw,320px);max-width:420px;margin:6px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -395,6 +410,27 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
     <p class="tip">Tip: open an app, then use your browser's “Add to Home Screen”.</p>
   </div>
 </section>
+<section class="updates" id="updates" aria-labelledby="upd-title">
+  <div class="wrap">
+    <div class="upd-copy">
+      <h2 id="upd-title">Stay in the loop.</h2>
+      <p>A short monthly update on how all our apps are coming along, plus a heads-up whenever we add a new one.</p>
+    </div>
+    <div>
+      <form id="upd-form" novalidate>
+        <label class="upd-sr" for="upd-email">Your email</label>
+        <div class="upd-row">
+          <input id="upd-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
+          <button type="submit">Get updates</button>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="msg" id="upd-msg" role="status" aria-live="polite"></p>
+        <p class="fine2">Free. One email a month, plus new-app alerts. No spam, unsubscribe anytime.</p>
+      </form>
+      <p class="upd-done" id="upd-done" role="status" hidden>Almost there. Check your inbox and confirm your email.</p>
+    </div>
+  </div>
+</section>
 <section class="featured dark2" id="featured" aria-labelledby="feat-title">
   <div class="wrap">
     <div>
@@ -510,12 +546,44 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#fca5a5;box-sh
     </div>
     <div class="fcols">
       <div><h4>ELEVEX</h4><ul><li><a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">elevex.digital</a></li><li><a href="https://elevex.digital/work?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Our work</a></li><li><a href="https://elevex.digital/how-it-works?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">How it works</a></li><li><a href="https://elevex.digital/pricing?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Pricing</a></li></ul></div>
-      <div><h4>Apps</h4><ul><li><a href="#apps">All our apps</a></li><li><a href="#featured">Travel Safety Watch</a></li><li><a href="#tester">Become a tester</a></li><li><a href="#idea">Share an app idea</a></li><li><a href="#message">Send a message</a></li></ul></div>
+      <div><h4>Apps</h4><ul><li><a href="#apps">All our apps</a></li><li><a href="#featured">Travel Safety Watch</a></li><li><a href="#tester">Become a tester</a></li><li><a href="#idea">Share an app idea</a></li><li><a href="#message">Send a message</a></li><li><a href="#updates">Get updates</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:info@elevex.digital">info@elevex.digital</a></li><li><a href="mailto:support@elevex.digital">support@elevex.digital</a></li><li><a href="mailto:sales@elevex.digital">sales@elevex.digital</a></li></ul></div>
     </div>
     <p class="copy-line">© ELEVEX · <a href="https://elevex.digital/?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">elevex.digital</a></p>
   </div>
 </footer>
+<script>
+(function(){
+  var f = document.getElementById("upd-form");
+  if(!f) return;
+  var msg = document.getElementById("upd-msg"), done = document.getElementById("upd-done");
+  var go = f.querySelector("button[type=submit]"), input = f.elements.email;
+  var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  input.addEventListener("input", function(){ input.removeAttribute("aria-invalid"); });
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    msg.className = "msg"; msg.textContent = "";
+    var email = input.value.trim();
+    if(!EMAIL_RE.test(email)){
+      input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", "upd-msg"); input.focus();
+      msg.className = "msg err"; msg.textContent = "Please enter a valid email address.";
+      return;
+    }
+    go.disabled = true; go.textContent = "Sending\u2026";
+    fetch("https://n8n.elevex.digital/webhook/elevexapps-updates", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: email, source: "apps-hub-updates", website: f.elements.website.value})
+    }).then(function(r){
+      if(!r.ok) throw new Error("bad status");
+      f.hidden = true; done.hidden = false;
+    }).catch(function(){
+      msg.className = "msg err"; msg.textContent = "Something went wrong. Please try again or email info@elevex.digital.";
+      go.disabled = false; go.textContent = "Get updates";
+    });
+  });
+})();
+</script>
 <script>
 (function(){
   var BASE = "https://n8n.elevex.digital/webhook/";

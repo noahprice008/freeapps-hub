@@ -22,6 +22,7 @@ freeapps.elevex.digital {
 4. Forms post JSON to n8n webhooks (CORS origins must include `https://apps.elevex.digital`):
    - Become a tester: `https://n8n.elevex.digital/webhook/elevexapps-testers`
    - Share an idea + Send a message (`type` = `idea` | `message`): `https://n8n.elevex.digital/webhook/elevexapps-feedback`
+   - Get updates (monthly newsletter + new-app alerts, double opt-in; n8n workflow "ELEVEX Apps: updates sign-up", data table `elevexapps_updates_subscribers`): `https://n8n.elevex.digital/webhook/elevexapps-updates`. The confirm and unsubscribe links are n8n pages: `.../elevexapps-updates-confirm?token=` and `.../elevexapps-updates-unsubscribe?token=`.
 
 ## Short links (for videos)
 `/#tester`, `/#idea`, `/#message` open the matching tab of the "Join in" section. The paths `/tester`, `/idea` and `/message` work too (nginx falls back to index.html; the page rewrites them to the hash form).
