@@ -28,9 +28,12 @@ freeapps.elevex.digital {
 `/#tester`, `/#idea`, `/#message` open the matching tab of the "Join in" section. The paths `/tester`, `/idea` and `/message` work too (nginx falls back to index.html; the page rewrites them to the hash form).
 
 ## Cross-links
-Header ("elevex.digital" pill + "Build your app"), hero, business band and footer all link to elevex.digital with `utm_source=elevexapps&utm_medium=hub&utm_campaign=<placement>`. Every "Build your app" button (custom app for a business) goes to the ELEVEX intake (`https://elevex.digital/#consultation`).
+Header ("elevex.digital" pill + "Build your app"), hero, business band and footer all link to elevex.digital with `utm_source=elevexapps&utm_medium=hub&utm_campaign=<placement>`. Every "Build your app" button (custom app for a business) goes to the ELEVEX intake (`https://elevex.digital/solutions#consultation`).
 
 ## Screenshots
 Phone screens are `screens/<app>-<n>.webp` (476x952). To refresh an app (e.g. `tsw-*`, `magen-*`), replace the files with the same names; add or remove `<img>` tags in that app's card if the count changes.
 
 To capture fresh ones from the live apps: `npm i --no-save playwright sharp && npx playwright install chromium && node tools/capture-screens.mjs tsw magen` (adjust the click steps in `tools/capture-screens.mjs` to match each app's menu).
+
+## Shared header and footer
+The header links, menu and footer columns match elevex.digital (src/components/site-header.tsx, site-footer.tsx and src/lib/company.ts in elevexbeta), consult and this hub. Change all three together.
