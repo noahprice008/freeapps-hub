@@ -37,3 +37,8 @@ To capture fresh ones from the live apps: `npm i --no-save playwright sharp && n
 
 ## Shared header and footer
 The header links, menu and footer columns match elevex.digital (src/components/site-header.tsx, site-footer.tsx and src/lib/company.ts in elevexbeta), consult and this hub. Change all three together.
+
+## Compression and cache
+nginx in this repo gzips HTML, CSS, JS, JSON, SVG, manifests and woff2. HTML and the web manifest revalidate on each visit. Versioned images (`?v=5`) and `/js/` bundles are held for 30 days; fonts for a year; `/v/` videos for a week.
+
+Caddy on the VPS already reverse-proxies this container. After deploy, keep HTML uncached at the proxy, and turn on Caddy `encode gzip zstd` if it is not already compressing responses in front of nginx.
