@@ -41,6 +41,9 @@ The header links, menu and footer columns match elevex.digital (src/components/s
 ## Look and wording (29 Dec 2026)
 The page uses the same look as elevex.digital: navy page top, then white, tinted and navy sections that never repeat side by side, headings of 30/48px, round buttons and navy cards. Each heading says what the visitor gets, in plain words. No small label lines above headings, no spinning X and no live 3D. The four steps read the same as on elevex.digital (`STEPS` in page-kit.tsx).
 
+## Counting visitors (29 Dec 2026)
+In the UK and Europe nothing is downloaded from Google Analytics before "Accept"; elsewhere it is on and no question shows. Same rule as elevex.digital, whose privacy page describes it: change both together.
+
 ## Compression and cache
 nginx in this repo gzips HTML, CSS, JS, JSON, SVG, manifests and woff2. HTML and the web manifest revalidate on each visit. Versioned images (`?v=5`) and `/js/` bundles are held for 30 days; fonts for a year; `/v/` videos for a week.
 

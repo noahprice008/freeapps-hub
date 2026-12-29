@@ -30,12 +30,23 @@
 <meta name="twitter:image:alt" content="ELEVEX Apps">
 <link rel="canonical" href="https://apps.elevex.digital/">
 <script>document.documentElement.className+=" js";</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MQXKF515ZZ"></script>
 <script>
+/* Google Analytics. In the UK and Europe nothing is downloaded from Google before "Accept"; elsewhere it is on unless declined.
+   Same rule and same saved choice name as elevex.digital. */
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-MQXKF515ZZ');
+(function(){
+  var c = "", tz = "";
+  try { c = localStorage.getItem("elevex-consent") || ""; } catch (e) {}
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var eu = /^(Europe|Atlantic|Arctic)\/|^(Asia\/(Nicosia|Famagusta)|Africa\/Ceuta)$/.test(tz), on = c === "granted" || (c !== "denied" && !eu), v = on ? "granted" : "denied";
+  gtag("consent", "default", {ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v});
+  gtag("js", new Date());
+  gtag("config", "G-MQXKF515ZZ");
+  window.elevexCount = function(){ var t = document.createElement("script"); t.async = true; t.src = "https://www.googletagmanager.com/gtag/js?id=G-MQXKF515ZZ"; document.head.appendChild(t); };
+  window.elevexAsk = eu && !c;
+  if (on) window.elevexCount();
+})();
 </script>
 <style>
 *{font-variant-ligatures:no-common-ligatures!important}
@@ -271,6 +282,15 @@ form button[disabled]{opacity:.6}
 .upd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .upd-done{margin:0;padding:12px 14px;border-radius:14px;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.35);color:#c9fbf1;font-size:15px}
 @media(max-width:520px){.upd-row{flex-direction:column}.upd-row button[type=submit]{width:100%}}
+/* cookie choice, UK and Europe only */
+.consent{position:fixed;inset:auto 0 0;z-index:60;padding:14px 20px;background:#fafcff;color:var(--ink);border-top:1px solid var(--card-line);box-shadow:0 -14px 34px -24px rgba(8,20,50,.6)}
+.consent>div{display:flex;flex-direction:column;gap:10px;max-width:1024px;margin:0 auto}
+.consent p{margin:0;font-size:15px;color:var(--ink-muted)}
+.consent p a{color:var(--blue);font-weight:700}
+.consent span{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+.consent .btn{min-height:44px;padding:0 24px;font-size:15px}
+.consent .btn.ghost{color:var(--ink);border-color:#9fb0c8}
+@media(min-width:700px){.consent>div{flex-direction:row;align-items:center;justify-content:space-between}}
 /* footer */
 footer{background:var(--bg);border-top:1px solid var(--line);padding:44px 0 36px;color:#7d8ca5;font-size:14px}
 footer a{color:#9fb0c8;text-decoration:none;display:inline-block;padding:4px 0;font-size:13.5px}
@@ -704,6 +724,23 @@ html[data-splash=out]::before,html[data-splash=out]::after{opacity:0;visibility:
     <div class="fbar"><p>© <span id="fyear">2026</span> ELEVEX. All rights reserved.</p><div class="fl"><a href="https://elevex.digital/privacy?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Privacy Policy</a><a href="https://elevex.digital/terms?utm_source=elevexapps&amp;utm_medium=hub&amp;utm_campaign=footer">Terms of Service</a></div></div>
   </div>
 </footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden><div>
+  <p>Cookies help us see which pages and adverts work. Nothing is collected with them unless you accept. <a href="https://elevex.digital/privacy#cookies">Privacy</a></p>
+  <span><button type="button" class="btn ghost" data-choice="denied">Decline</button><button type="button" class="btn" data-choice="granted">Accept</button></span>
+</div></div>
+<script>
+(function(){
+  var box = document.getElementById("consent"); if (!box || !window.elevexAsk) return;
+  box.hidden = false;
+  box.addEventListener("click", function(e){
+    var b = e.target.closest("[data-choice]"); if (!b) return;
+    var v = b.getAttribute("data-choice");
+    try { localStorage.setItem("elevex-consent", v); } catch (x) {}
+    box.hidden = true;
+    if (v === "granted") { gtag("consent", "update", {ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v}); window.elevexCount(); }
+  });
+})();
+</script>
 <script>
 (function(){
   var b=document.getElementById("menu-btn"),p=document.getElementById("menu-panel");
