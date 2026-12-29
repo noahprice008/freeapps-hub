@@ -38,6 +38,9 @@ To capture fresh ones from the live apps: `npm i --no-save playwright sharp && n
 ## Shared header and footer
 The header links, menu and footer columns match elevex.digital (src/components/site-header.tsx, site-footer.tsx and src/lib/company.ts in elevexbeta), consult and this hub. Change all three together.
 
+## Look and wording (29 Dec 2026)
+The page uses the same look as elevex.digital: navy page top, then white, tinted and navy sections that never repeat side by side, headings of 30/48px, round buttons and navy cards. Each heading says what the visitor gets, in plain words. No small label lines above headings, no spinning X and no live 3D. The four steps read the same as on elevex.digital (`STEPS` in page-kit.tsx).
+
 ## Compression and cache
 nginx in this repo gzips HTML, CSS, JS, JSON, SVG, manifests and woff2. HTML and the web manifest revalidate on each visit. Versioned images (`?v=5`) and `/js/` bundles are held for 30 days; fonts for a year; `/v/` videos for a week.
 
