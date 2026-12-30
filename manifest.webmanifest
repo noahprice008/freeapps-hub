@@ -1,7 +1,7 @@
 {
   "name": "ELEVEX Apps",
   "short_name": "ELEVEX Apps",
-  "description": "Some of the apps we're building. Try them and tell us what you think.",
+  "description": "Try the apps we build, free in your browser.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070d1a",
